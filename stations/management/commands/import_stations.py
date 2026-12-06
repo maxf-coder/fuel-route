@@ -8,6 +8,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from stations.models import Station
 
@@ -25,10 +26,10 @@ REQUIRED_COLUMNS = {
 }
 
 TEXT_COLUMNS = ("Truckstop Name", "Address", "City")
+GEOCODE_COLUMNS = ("lat", "lon", "geocode_quality", "geocoded_at")
 
 
 def clean_text(series: pd.Series) -> pd.Series:
-    """Collapse whitespace and trim, including non-breaking junk from Excel."""
     return series.str.replace(r"\s+", " ", regex=True).str.strip()
 
 
@@ -39,19 +40,22 @@ def to_decimal(value: float) -> Decimal:
         raise CommandError(f"Invalid price: {value!r}") from exc
 
 
+def default_csv_path() -> Path:
+    geocoded = settings.BASE_DIR / "data" / "stations_geocoded.csv"
+    if geocoded.exists():
+        return geocoded
+    return settings.BASE_DIR / "data" / "fuel-prices-for-be-assessment.csv"
+
+
 class Command(BaseCommand):
     help = "Import US fuel stations from the OPIS CSV, one row per station ID."
 
     def add_arguments(self, parser):
-        parser.add_argument(
-            "--path",
-            type=Path,
-            default=settings.BASE_DIR / "data" / "fuel-prices-for-be-assessment.csv",
-        )
+        parser.add_argument("--path", type=Path, default=None)
         parser.add_argument("--batch-size", type=int, default=500)
 
     def handle(self, *args, **options):
-        path: Path = options["path"]
+        path: Path = options["path"] or default_csv_path()
         batch_size: int = options["batch_size"]
 
         if not path.exists():
@@ -70,6 +74,7 @@ class Command(BaseCommand):
             raise CommandError(f"CSV is missing columns: {sorted(missing)}")
 
         total_rows = len(df)
+        has_geocodes = all(column in df.columns for column in GEOCODE_COLUMNS)
 
         for column in TEXT_COLUMNS:
             df[column] = clean_text(df[column])
@@ -96,12 +101,15 @@ class Command(BaseCommand):
         invalid_rows = int(invalid_rows_mask.sum())
         df = df[~invalid_rows_mask].copy()
 
-        # Duplicate rule: keep the lowest price per station ID; ties keep the first row.
         df = (
             df.sort_values(["OPIS Truckstop ID", "price_num"], kind="stable")
             .drop_duplicates(subset="OPIS Truckstop ID", keep="first")
             .reset_index(drop=True)
         )
+
+        columns = ["opis_id", "name", "address", "city", "state", "price_num"]
+        if has_geocodes:
+            columns.extend(GEOCODE_COLUMNS)
 
         station_df = df.rename(
             columns={
@@ -111,21 +119,38 @@ class Command(BaseCommand):
                 "City": "city",
                 "State": "state",
             }
-        )[["opis_id", "name", "address", "city", "state", "price_num"]]
+        )[columns]
+
+        if has_geocodes:
+            station_df["lat"] = pd.to_numeric(station_df["lat"], errors="coerce")
+            station_df["lon"] = pd.to_numeric(station_df["lon"], errors="coerce")
 
         now = timezone.now()
-        stations = [
-            Station(
-                opis_id=row.opis_id,
-                name=row.name,
-                address=row.address,
-                city=row.city,
-                state=row.state,
-                price=to_decimal(row.price_num),
-                updated_at=now,
-            )
-            for row in station_df.itertuples(index=False)
-        ]
+        stations = []
+        for row in station_df.itertuples(index=False):
+            data = {
+                "opis_id": row.opis_id,
+                "name": row.name,
+                "address": row.address,
+                "city": row.city,
+                "state": row.state,
+                "price": to_decimal(row.price_num),
+                "updated_at": now,
+            }
+            if has_geocodes:
+                data["lat"] = None if pd.isna(row.lat) else float(row.lat)
+                data["lon"] = None if pd.isna(row.lon) else float(row.lon)
+                data["geocode_quality"] = (
+                    "" if pd.isna(row.geocode_quality) else str(row.geocode_quality)
+                )
+                data["geocoded_at"] = (
+                    parse_datetime(row.geocoded_at) if row.geocoded_at else None
+                )
+            stations.append(Station(**data))
+
+        update_fields = ["name", "address", "city", "state", "price", "updated_at"]
+        if has_geocodes:
+            update_fields.extend(GEOCODE_COLUMNS)
 
         existing_ids = set(Station.objects.values_list("opis_id", flat=True))
         incoming_ids = {station.opis_id for station in stations}
@@ -139,14 +164,7 @@ class Command(BaseCommand):
                     batch_size=batch_size,
                     update_conflicts=True,
                     unique_fields=["opis_id"],
-                    update_fields=[
-                        "name",
-                        "address",
-                        "city",
-                        "state",
-                        "price",
-                        "updated_at",
-                    ],
+                    update_fields=update_fields,
                 )
 
         self.stdout.write(
