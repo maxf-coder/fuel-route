@@ -1,0 +1,583 @@
+{
+  "info": {
+    "name": "Fuel Route Planner",
+    "description": "Django REST API that returns a US driving route and the cheapest fuel stops for a 500-mile-range, 10 MPG vehicle.\n\n## How to run\n1. Start the server: `uv run python manage.py runserver 0.0.0.0:8000`\n2. Import this collection and `postman/local.postman_environment.json`.\n3. Select the **Fuel Route - Local** environment.\n4. Use **Run collection** (or run requests individually).\n\nEvery request asserts its expected status code and response shape.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Happy paths",
+      "item": [
+        {
+          "name": "Long route - Nashville to Los Angeles (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('route GeoJSON is a LineString', () => {",
+                  "  pm.expect(body.route.type).to.eql('Feature');",
+                  "  pm.expect(body.route.geometry.type).to.eql('LineString');",
+                  "  pm.expect(body.route.geometry.coordinates.length).to.be.above(100);",
+                  "});",
+                  "",
+                  "pm.test('distance is about 2,000 miles', () => {",
+                  "  pm.expect(body.distance_miles).to.be.within(1900, 2100);",
+                  "});",
+                  "",
+                  "pm.test('fuel plan has multiple stops', () => {",
+                  "  pm.expect(body.fuel_stops).to.be.an('array').with.length.above(5);",
+                  "  pm.expect(body.total_cost).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test('total gallons equal distance / 10', () => {",
+                  "  pm.expect(body.total_gallons).to.be.closeTo(body.distance_miles / 10, 0.05);",
+                  "});",
+                  "",
+                  "pm.test('purchased gallons do not exceed tank capacity', () => {",
+                  "  pm.expect(body.total_gallons_purchased).to.be.below(body.total_gallons);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Nashville, TN\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~2,008 mi, 11 stops, ~$446.74. The default demo in the map page."
+          },
+          "response": []
+        },
+        {
+          "name": "Reverse route - Los Angeles to Nashville (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('route has stops', () => {",
+                  "  pm.expect(body.fuel_stops).to.be.an('array').with.length.above(5);",
+                  "  pm.expect(body.total_cost).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test('finish is Nashville', () => {",
+                  "  pm.expect(body.finish.label).to.include('Nashville');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"Nashville, TN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~2,007 mi, 12 stops. Confirms the planner is direction-independent."
+          },
+          "response": []
+        },
+        {
+          "name": "Coordinates only (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('coordinates are parsed exactly', () => {",
+                  "  pm.expect(body.start.lat).to.be.closeTo(36.1627, 0.0001);",
+                  "  pm.expect(body.start.lon).to.be.closeTo(-86.7816, 0.0001);",
+                  "  pm.expect(body.finish.lat).to.be.closeTo(34.0522, 0.0001);",
+                  "  pm.expect(body.finish.lon).to.be.closeTo(-118.2437, 0.0001);",
+                  "});",
+                  "",
+                  "pm.test('route and fuel plan are present', () => {",
+                  "  pm.expect(body.distance_miles).to.be.above(1900);",
+                  "  pm.expect(body.fuel_stops.length).to.be.above(5);",
+                  "  pm.expect(body.total_cost).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"36.1627,-86.7816\",\n  \"finish\": \"34.0522,-118.2437\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~2,007.7 mi, 11 stops. Bypasses geocoding entirely."
+          },
+          "response": []
+        },
+        {
+          "name": "Street addresses (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('addresses were geocoded', () => {",
+                  "  pm.expect(body.start.lat).to.be.within(40, 42);",
+                  "  pm.expect(body.finish.lat).to.be.within(38, 40);",
+                  "});",
+                  "",
+                  "pm.test('short trip needs no fuel purchase', () => {",
+                  "  pm.expect(body.distance_miles).to.be.below(490);",
+                  "  pm.expect(body.total_cost).to.eql(0);",
+                  "  pm.expect(body.fuel_stops).to.have.length(0);",
+                  "  pm.expect(body.total_gallons_purchased).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"350 5th Ave, New York, NY\",\n  \"finish\": \"1600 Pennsylvania Ave NW, Washington, DC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~229 mi, $0.00, 0 stops. Demonstrates free-text street addresses and the free starting tank."
+          },
+          "response": []
+        },
+        {
+          "name": "Short trip - Miami to Orlando (200, $0)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('trip is under the 490-mile effective range', () => {",
+                  "  pm.expect(body.distance_miles).to.be.below(490);",
+                  "});",
+                  "",
+                  "pm.test('no fuel is purchased', () => {",
+                  "  pm.expect(body.total_cost).to.eql(0);",
+                  "  pm.expect(body.total_gallons_purchased).to.eql(0);",
+                  "  pm.expect(body.fuel_stops).to.have.length(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Miami, FL\",\n  \"finish\": \"Orlando, FL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~233 mi, $0.00, 0 stops."
+          },
+          "response": []
+        },
+        {
+          "name": "Just over one tank - Austin to New Orleans (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('trip is just over one tank', () => {",
+                  "  pm.expect(body.distance_miles).to.be.within(490, 600);",
+                  "});",
+                  "",
+                  "pm.test('exactly one small purchase is needed', () => {",
+                  "  pm.expect(body.fuel_stops).to.have.length(1);",
+                  "  pm.expect(body.total_gallons_purchased).to.be.within(0, 5);",
+                  "  pm.expect(body.total_cost).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Austin, TX\",\n  \"finish\": \"New Orleans, LA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 200, ~511 mi, 1 stop, ~2.08 gal, ~$5.72. Shows the \"buy just enough\" branch of the greedy planner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error cases",
+      "item": [
+        {
+          "name": "Invalid coordinates (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('detail explains the problem', () => {",
+                  "  pm.expect(body.detail).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.detail).to.include('outside the contiguous USA');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"999,999\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 400. Coordinates must be inside the contiguous USA."
+          },
+          "response": []
+        },
+        {
+          "name": "Ungeocodable place (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('detail explains the problem', () => {",
+                  "  pm.expect(body.detail).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.detail).to.include('Could not geocode');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"abc,def\",\n  \"finish\": \"Chicago, IL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 400. The place cannot be resolved inside the contiguous USA."
+          },
+          "response": []
+        },
+        {
+          "name": "Missing field (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('finish is reported as required', () => {",
+                  "  pm.expect(body.finish).to.be.an('array');",
+                  "  pm.expect(body.finish.join(' ')).to.include('required');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Chicago, IL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 400 with a DRF validation error for the missing `finish` field."
+          },
+          "response": []
+        },
+        {
+          "name": "No feasible plan (422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 422', () => pm.response.to.have.status(422));",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('detail explains the gap', () => {",
+                  "  pm.expect(body.detail).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.detail).to.include('No fuel station within');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": \"Seattle, WA\",\n  \"finish\": \"San Diego, CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/route/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "route",
+                ""
+              ]
+            },
+            "description": "Expected: 422. The OPIS source only has 16 California rows (8 stations after dedupe/geocode), so the West Coast has no station within the 490-mile range on this leg. This is a documented data-coverage limit, not a planner bug."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

@@ -53,6 +53,48 @@ curl -s -X POST http://localhost:8000/api/route/ \
 uv run python manage.py test
 ```
 
+## Postman
+
+Import both files into Postman:
+
+- `postman/fuel-route.postman_collection.json`
+- `postman/local.postman_environment.json`
+
+Select the **Fuel Route - Local** environment, then use **Run collection**.
+Every request asserts its status code and response shape.
+
+| Request | Expected |
+|---|---|
+| Long route — Nashville → Los Angeles | `200`, 11 stops, ~$446.74 |
+| Reverse route — Los Angeles → Nashville | `200`, 12 stops |
+| Coordinates only | `200`, exact lat/lon, 11 stops |
+| Street addresses — NYC → DC | `200`, 0 stops, `$0` |
+| Short trip — Miami → Orlando | `200`, 0 stops, `$0` |
+| Just over one tank — Austin → New Orleans | `200`, 1 stop |
+| Invalid coordinates — `999,999` | `400` |
+| Ungeocodable place — `abc,def` | `400` |
+| Missing field | `400` |
+| No feasible plan — Seattle → San Diego | `422` |
+
+Headless run with Newman:
+
+```bash
+npx newman run postman/fuel-route.postman_collection.json \
+  -e postman/local.postman_environment.json
+```
+
+Expected: **10 requests, 29 assertions, 0 failures**.
+
+## Data coverage caveat
+
+The source OPIS file is uneven across states: California has only
+**16 raw rows** (**8 stations** after dedupe and geocoding), Oregon 29, and
+Washington 52. Long West Coast routes can therefore return `422`
+("No fuel station within 490 miles") even though the planner is working
+correctly. Use Texas, Midwest, South, or East Coast routes for the demo;
+the map page default (Nashville → Los Angeles) works because it only
+needs coverage until the final miles.
+
 ## Data
 
 The station list is built offline from the OPIS CSV plus OSM and Census
