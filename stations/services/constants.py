@@ -1,0 +1,9 @@
+"""Tuning constants shared by the corridor filter and the fuel planner."""
+
+MAX_RANGE_MILES = 500.0
+SAFETY_BUFFER_MILES = 10.0
+EFFECTIVE_RANGE_MILES = MAX_RANGE_MILES - SAFETY_BUFFER_MILES
+MPG = 10.0
+TANK_GALLONS = EFFECTIVE_RANGE_MILES / MPG
+
+CORRIDOR_MILES = 5.0
