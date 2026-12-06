@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from stations.views import RouteAPIView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/route/', RouteAPIView.as_view(), name='route-plan'),
 ]
