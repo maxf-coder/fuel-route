@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="origin">
+  <title>Fuel Route Planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'stations/vendor/leaflet/leaflet.css' %}">
+  <link rel="stylesheet" href="{% static 'stations/map.css' %}">
+</head>
+<body>
+  {% csrf_token %}
+  <header>
+    <h1>Fuel Route Planner</h1>
+    <form id="route-form">
+      <label>Start
+        <input id="start" name="start" value="Nashville, TN" autocomplete="off" required>
+      </label>
+      <label>Finish
+        <input id="finish" name="finish" value="Los Angeles, CA" autocomplete="off" required>
+      </label>
+      <button id="submit" type="submit">Plan route</button>
+    </form>
+    <p class="hint">
+      Enter a US place or <code>lat,lon</code>. Starting tank is full; 500-mile range at 10 MPG.
+    </p>
+  </header>
+
+  <main>
+    <section id="map" aria-label="Route map"></section>
+    <aside>
+      <p id="error" class="error" hidden></p>
+      <p id="empty" class="muted">Enter two US locations, then plan a route.</p>
+
+      <section id="summary" hidden>
+        <h2>Summary</h2>
+        <dl>
+          <dt>Distance</dt><dd id="stat-distance"></dd>
+          <dt>Duration</dt><dd id="stat-duration"></dd>
+          <dt>Total gallons</dt><dd id="stat-total"></dd>
+          <dt>Gallons purchased</dt><dd id="stat-purchased"></dd>
+          <dt>Fuel cost</dt><dd id="stat-cost"></dd>
+          <dt>Stops</dt><dd id="stat-stops"></dd>
+        </dl>
+      </section>
+
+      <section id="stops-wrap" hidden>
+        <h2>Fuel stops</h2>
+        <ol id="stops"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script src="{% static 'stations/vendor/leaflet/leaflet.js' %}"></script>
+  <script src="{% static 'stations/map.js' %}"></script>
+</body>
+</html>

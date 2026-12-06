@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -31,6 +32,11 @@ def _stop(stop) -> dict:
         "gallons": round(stop.gallons, 2),
         "cost": round(stop.cost, 2),
     }
+
+
+def health(request):
+    """Liveness probe used by preview tools and uptime checks."""
+    return JsonResponse({"status": "ok"})
 
 
 class RouteAPIView(APIView):
