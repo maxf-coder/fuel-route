@@ -24,9 +24,11 @@ AL,daleville,Daleville,31.291534,-85.711711,census_place
 AL,decatur,Decatur,34.572995,-86.989901,census_place
 AL,demopolis,Demopolis,32.499744,-87.826678,census_place
 AL,dothan,Dothan,31.233698,-85.406823,census_place
+AL,eastaboga,Eastaboga,33.604241,-85.993736,arcgis_place
 AL,enterprise,Enterprise,31.326898,-85.844021,census_place
 AL,eutaw,Eutaw,32.846247,-87.900332,census_place
 AL,evergreen,Evergreen,31.433216,-86.976081,census_place
+AL,fackler,Fackler,34.791765,-85.910938,arcgis_place
 AL,falkville,Falkville,34.377019,-86.909547,census_place
 AL,foley,Foley,30.397009,-87.664211,census_place
 AL,ft payne,Fort Payne,34.457329,-85.689447,census_place
@@ -41,9 +43,11 @@ AL,headland,Headland,31.354974,-85.357031,census_place
 AL,heflin,Heflin,33.6474,-85.569339,census_place
 AL,hope hull,Hope Hull,32.198998,-86.344383,census_cousub
 AL,huntsville,Huntsville,34.69772,-86.67667,census_place
+AL,irvington,Irvington,30.508593,-88.233794,arcgis_place
 AL,jackson,Jackson,31.532321,-87.891183,census_place
 AL,jasper,Jasper,33.85111,-87.268348,census_place
 AL,jemison,Jemison,32.970705,-86.73307,census_place
+AL,knoxville,Knoxville,33.591772,-85.897188,arcgis_place
 AL,lincoln,Lincoln,33.580169,-86.127876,census_place
 AL,lineville,Lineville,33.312832,-85.752278,census_place
 AL,livingston,Livingston,32.595549,-88.186929,census_place
@@ -122,6 +126,7 @@ AR,hardy,Hardy,36.319645,-91.481503,census_place
 AR,harrison,Harrison,36.242592,-93.11765,census_place
 AR,hazen,Hazen,34.781368,-91.558058,census_place
 AR,hensley,Hensley,34.51041,-92.209517,census_place
+AR,hot springs national park,Hot Springs National Park,34.531700,-93.063770,arcgis_place
 AR,huntsville,Huntsville,36.098656,-93.733244,census_place
 AR,jacksonville,Jacksonville,34.880512,-92.13059,census_place
 AR,jonesboro,Jonesboro,35.819755,-90.679033,census_place
@@ -209,6 +214,7 @@ AZ,tucson,Tucson,32.153036,-110.870773,census_place
 AZ,wikieup,Wikieup,34.693034,-113.599504,census_place
 AZ,willcox,Willcox,32.251804,-109.835698,census_place
 AZ,williams,Williams,35.24664,-112.183296,census_place
+AZ,willow beach,Willow Beach,35.866473,-114.662250,arcgis_place
 AZ,winslow,Winslow,35.024236,-110.709331,census_place
 AZ,wittmann,Wittmann,33.774957,-112.525091,census_place
 AZ,yucca,Yucca,34.862993,-114.146145,census_place
@@ -289,6 +295,7 @@ CT,east windsor,East Windsor,41.904009,-72.564473,census_cousub
 CT,hartford,Hartford,41.765933,-72.681579,census_place
 CT,madison,Madison,41.344479,-72.624543,census_cousub
 CT,milford,Milford,41.223644,-73.064556,census_place
+CT,milldale,Milldale,41.564859,-72.890561,arcgis_place
 CT,new haven,New Haven,41.310809,-72.924953,census_place
 CT,north haven,North Haven,41.381465,-72.856371,census_place
 CT,north stonington,North Stonington,41.470969,-71.872525,census_cousub
@@ -371,6 +378,7 @@ FL,nokomis,Nokomis,27.123799,-82.435785,census_place
 FL,north ft myers,North Fort Myers,26.717956,-81.845811,census_place
 FL,ocala,Ocala,29.17751,-82.151025,census_place
 FL,okeechobee,Okeechobee,27.241608,-80.829311,census_place
+FL,opa locka,Opa Locka,25.896844,-80.254777,arcgis_place
 FL,orlando,Orlando,28.40865,-81.254805,census_place
 FL,ormond beach,Ormond Beach,29.293276,-81.101447,census_place
 FL,palatka,Palatka,29.644871,-81.676737,census_place
@@ -391,6 +399,7 @@ FL,san antonio,San Antonio,28.339858,-82.278605,census_place
 FL,sebring,Sebring,27.471396,-81.451568,census_place
 FL,seffner,Seffner,28.001639,-82.274077,census_place
 FL,south bay,South Bay,26.688379,-80.735526,census_place
+FL,summerfield,Summerfield,29.008710,-82.036309,arcgis_place
 FL,tallahassee,Tallahassee,30.453529,-84.252272,census_place
 FL,tampa,Tampa,27.966262,-82.477618,census_place
 FL,vero beach,Vero Beach,27.64722,-80.393136,census_place
@@ -451,12 +460,15 @@ GA,dudley,Dudley,32.533483,-83.083619,census_place
 GA,east dublin,East Dublin,32.546925,-82.866967,census_place
 GA,eatonton,Eatonton,33.325821,-83.388862,census_place
 GA,elberton,Elberton,34.106816,-82.872686,census_place
+GA,ellabell,Ellabell,32.170301,-81.481970,arcgis_place
+GA,ellenwood,Ellenwood,33.610744,-84.285326,arcgis_place
 GA,emerson,Emerson,34.131329,-84.745369,census_place
 GA,fairburn,Fairburn,33.547798,-84.587265,census_place
 GA,folkston,Folkston,30.839068,-82.007342,census_place
 GA,forest park,Forest Park,33.620543,-84.358181,census_place
 GA,forsyth,Forsyth,33.039361,-83.934443,census_place
 GA,ft valley,Fort Valley,32.551114,-83.879939,census_place
+GA,ftson,Fortson,32.607066,-84.936913,arcgis_place
 GA,gainesville,Gainesville,34.2901,-83.829106,census_place
 GA,gordon,Gordon,32.886191,-83.333588,census_place
 GA,greensboro,Greensboro,33.563569,-83.189093,census_place
@@ -490,6 +502,7 @@ GA,madison,Madison,33.579038,-83.475971,census_place
 GA,marietta,Marietta,33.953561,-84.542463,census_place
 GA,mcdonough,Mcdonough,33.442222,-84.150963,census_place
 GA,metter,Metter,32.39451,-82.062432,census_place
+GA,midland,Midland,32.557657,-84.865316,arcgis_place
 GA,midway,Midway,31.801003,-81.416664,census_place
 GA,millen,Millen,32.806892,-81.942039,census_place
 GA,monroe,Monroe,33.797481,-83.718728,census_place
@@ -503,12 +516,14 @@ GA,pinehurst,Pinehurst,32.196212,-83.759519,census_place
 GA,pooler,Pooler,32.105635,-81.256032,census_place
 GA,port wentworth,Port Wentworth,32.192015,-81.205725,census_place
 GA,pulaski,Pulaski,32.390651,-81.953437,census_place
+GA,rabun gap,Rabun Gap,34.957079,-83.386415,arcgis_place
 GA,register,Register,32.36453,-81.880493,census_place
 GA,resaca,Resaca,34.579365,-84.943824,census_place
 GA,richland,Richland,32.088762,-84.662001,census_place
 GA,richmond hill,Richmond Hill,31.9,-81.310961,census_place
 GA,rincon,Rincon,32.29469,-81.235348,census_place
 GA,ringgold,Ringgold,34.913657,-85.121503,census_place
+GA,rising fawn,Rising Fawn,34.760037,-85.531203,arcgis_place
 GA,rockmart,Rockmart,34.008306,-85.044978,census_place
 GA,rome,Rome,34.266133,-85.186052,census_place
 GA,st marys,Saint Marys,30.754245,-81.572635,census_place
@@ -760,6 +775,7 @@ IL,downs,Downs,40.398775,-88.889199,census_place
 IL,dundee,Dundee,42.110435,-88.301351,census_cousub
 IL,dwight,Dwight,41.098705,-88.422077,census_place
 IL,east st louis,East Saint Louis,38.616361,-90.130528,census_place
+IL,edwards,Edwards,40.772639,-89.752829,arcgis_place
 IL,effingham,Effingham,39.11975,-88.550896,census_place
 IL,el paso,El Paso,40.740492,-89.01825,census_place
 IL,elgin,Elgin,42.038963,-88.325671,census_place
@@ -947,6 +963,7 @@ IN,goshen,Goshen,41.573884,-85.829986,census_place
 IN,greenfield,Greenfield,39.793283,-85.772548,census_place
 IN,greensburg,Greensburg,39.351019,-85.501189,census_place
 IN,greenwood,Greenwood,39.60299,-86.108505,census_place
+IN,grovertown,Grovertown,41.374925,-86.505010,arcgis_place
 IN,hammond,Hammond,41.618736,-87.494949,census_place
 IN,hanna,Hanna,41.412027,-86.779449,census_place
 IN,haubstadt,Haubstadt,38.203242,-87.574735,census_place
@@ -997,6 +1014,7 @@ IN,rochester,Rochester,41.060392,-86.198313,census_place
 IN,rockport,Rockport,37.889918,-87.054244,census_place
 IN,rolling prairie,Rolling Prairie,41.674467,-86.619898,census_place
 IN,south bend,SOUTH BEND,41.676643,-86.268809,census_place
+IN,st croix,Saint Croix,38.223901,-86.586281,arcgis_place
 IN,st paul,Saint Paul,39.428152,-85.628713,census_place
 IN,seymour,Seymour,38.947516,-85.891285,census_place
 IN,shelbyville,Shelbyville,39.545277,-85.779499,census_place
@@ -1129,12 +1147,14 @@ KY,frankft,Frankfort,38.194966,-84.865877,census_place
 KY,franklin,Franklin,36.718029,-86.557576,census_place
 KY,georgetown,Georgetown,38.260181,-84.534921,census_place
 KY,glencoe,Glencoe,38.72499,-84.823276,census_place
+KY,glendale,Glendale,37.085167,-88.629577,arcgis_place
 KY,grayson,Grayson,38.333895,-82.935811,census_place
 KY,greenup,Greenup,38.571798,-82.826295,census_place
 KY,hanson,Hanson,37.418766,-87.480694,census_place
 KY,henderson,Henderson,37.838416,-87.580971,census_place
 KY,hopkinsville,Hopkinsville,36.839284,-87.473544,census_place
 KY,horse cave,Horse Cave,37.169795,-85.91719,census_place
+KY,isom,Isom,37.188031,-82.900941,arcgis_place
 KY,kuttawa,Kuttawa,37.060467,-88.114389,census_place
 KY,lebanon junction,Lebanon Junction,37.835239,-85.722355,census_place
 KY,lewisport,Lewisport,37.930668,-86.902816,census_place
@@ -1155,6 +1175,7 @@ KY,nicholasville,Nicholasville,37.889969,-84.566825,census_place
 KY,oak grove,Oak Grove,36.673774,-87.422506,census_place
 KY,owensboro,Owensboro,37.757146,-87.116725,census_place
 KY,paducah,Paducah,37.070892,-88.644477,census_place
+KY,pendleton,Pendleton,38.463442,-85.305036,arcgis_place
 KY,richmond,Richmond,37.729145,-84.299364,census_place
 KY,russell springs,Russell Springs,37.050696,-85.080481,census_place
 KY,russellville,Russellville,36.839518,-86.895579,census_place
@@ -1168,6 +1189,7 @@ KY,sonora,Sonora,37.532294,-85.895608,census_place
 KY,sparta,Sparta,38.695435,-84.906136,census_place
 KY,tollesboro,Tollesboro,38.599008,-83.545458,census_cousub
 KY,vanceburg,Vanceburg,38.594531,-83.323614,census_place
+KY,waddy,Waddy,38.137091,-85.074469,arcgis_place
 KY,walton,Walton,38.862427,-84.615043,census_place
 KY,williamsburg,Williamsburg,36.738714,-84.165651,census_place
 KY,willisburg,Willisburg,37.810316,-85.119581,census_place
@@ -1179,6 +1201,7 @@ LA,baton rouge,Baton Rouge,30.440443,-91.133166,census_place
 LA,belle chasse,Belle Chasse,29.858697,-90.00329,census_place
 LA,belle rose,Belle Rose,30.042205,-91.049721,census_place
 LA,berwick,Berwick,29.700548,-91.235184,census_place
+LA,bethany,Bethany,32.374335,-94.026515,arcgis_place
 LA,bossier,Bossier City,32.51599,-93.73212,geonames
 LA,boyce,Boyce,31.389895,-92.670374,census_place
 LA,breaux bridge,Breaux Bridge,30.283099,-91.905919,census_place
@@ -1287,6 +1310,8 @@ MA,methuen,Methuen,42.7262,-71.19089,geonames
 MA,millbury,Millbury,42.192246,-71.777649,census_cousub
 MA,natick,Natick,42.284822,-71.348811,census_cousub
 MA,newton lower falls,Newton Lower Falls,42.32926,-71.25367,geonames
+MA,north billerica,North Billerica,42.574548,-71.289428,arcgis_place
+MA,north oxford,North Oxford,42.166701,-71.884477,arcgis_place
 MA,norwood,Norwood,42.187364,-71.195971,census_place
 MA,orange,Orange,42.605437,-72.292074,census_place
 MA,peabody,Peabody,42.53431,-70.969443,census_place
@@ -1332,7 +1357,10 @@ MD,hyattsville,Hyattsville,38.961205,-76.954935,census_place
 MD,jessup,Jessup,39.149094,-76.776388,census_place
 MD,mardela springs,Mardela Springs,38.459517,-75.757123,census_place
 MD,middle river,Middle River,39.339519,-76.428702,census_place
+MD,millersville,Millersville,39.057452,-76.648611,arcgis_place
+MD,newburg,Newburg,38.344073,-76.923986,arcgis_place
 MD,north east,North East,39.608037,-75.941655,census_place
+MD,nottingham,Nottingham,39.388769,-76.487695,arcgis_place
 MD,perryville,Perryville,39.572968,-76.064923,census_place
 MD,rockville,Rockville,39.083666,-77.155585,census_place
 MD,salisbury,Salisbury,38.375328,-75.585925,census_place
@@ -1340,6 +1368,7 @@ MD,thurmont,Thurmont,39.619976,-77.407695,census_place
 MD,upper marlboro,Upper Marlboro,38.816495,-76.75367,census_place
 MD,waldorf,Waldorf,38.609172,-76.919776,census_place
 MD,walkersville,Walkersville,39.474323,-77.363352,census_place
+MD,westover,Westover,39.600113,-75.936888,arcgis_place
 MD,white marsh,White Marsh,39.381546,-76.45842,census_place
 MD,williamsport,Williamsport,39.597345,-77.817972,census_place
 ME,auburn,Auburn,44.084537,-70.249649,census_place
@@ -1351,6 +1380,7 @@ ME,brownville,Brownville,45.356518,-69.017524,census_cousub
 ME,canaan,Canaan,44.782176,-69.546316,census_cousub
 ME,corinna,Corinna,44.922741,-69.265852,census_place
 ME,corinth,Corinth,44.980473,-69.010748,census_cousub
+ME,dover foxcroft,Dover Foxcroft,45.183704,-69.228813,arcgis_place
 ME,fairfield,Fairfield,44.590339,-69.605215,census_place
 ME,farmington,Farmington,44.668373,-70.144039,census_place
 ME,greenville,Greenville,45.466113,-69.577856,census_place
@@ -1437,14 +1467,18 @@ MI,marquette,Marquette,46.550698,-87.395833,census_place
 MI,marshall,Marshall,42.26263,-84.958739,census_place
 MI,mattawan,Mattawan,42.215635,-85.79576,census_place
 MI,memphis,Memphis,42.895234,-82.768258,census_place
+MI,middleton,Middleton,43.184360,-84.710041,arcgis_place
 MI,milan,Milan,42.081347,-83.684793,census_place
 MI,monroe,Monroe,41.916586,-83.384324,census_place
 MI,mt morris,Mount Morris,43.117664,-83.698729,census_place
 MI,mt pleasant,Mount Pleasant,43.59671,-84.775972,census_place
 MI,muskegon,Muskegon,43.22654,-86.257247,census_place
 MI,new baltimore,New Baltimore,42.685306,-82.737649,census_place
+MI,new boston,New Boston,42.165295,-83.402926,arcgis_place
 MI,newberry,Newberry,46.353821,-85.509804,census_place
+MI,newport,Newport,42.002065,-83.308572,arcgis_place
 MI,niles,Niles,41.834539,-86.247851,census_place
+MI,ottawa lake,Ottawa Lake,41.764109,-83.747567,arcgis_place
 MI,parma,Parma,42.265443,-84.548989,census_place
 MI,paw paw,Paw Paw,42.214235,-85.892177,census_place
 MI,perry,Perry,42.832184,-84.224071,census_place
@@ -1462,7 +1496,9 @@ MI,saginaw,Saginaw,43.419945,-83.950172,census_place
 MI,st clair,Saint Clair,42.82653,-82.492433,census_place
 MI,st ignace,Saint Ignace,45.887164,-84.731707,census_place
 MI,sault ste marie,Sault Sainte Marie,46.476169,-84.370544,census_place
+MI,sawyer,Sawyer,41.885486,-86.592553,arcgis_place
 MI,scottville,Scottville,43.951101,-86.279816,census_place
+MI,smiths creek,Smiths Creek,42.916299,-82.603903,arcgis_place
 MI,stephenson,Stephenson,45.413734,-87.609107,census_place
 MI,taylor,Taylor,42.225283,-83.267691,census_place
 MI,tekonsha,Tekonsha,42.097365,-84.991924,census_place
@@ -1541,6 +1577,7 @@ MN,mankato,Mankato,44.171122,-93.97638,census_place
 MN,melrose,Melrose,45.677008,-94.814774,census_place
 MN,milaca,Milaca,45.756748,-93.651256,census_place
 MN,minneapolis,Minneapolis,44.963324,-93.26832,census_place
+MN,minnesota city,Minnesota City,44.093890,-91.749048,arcgis_place
 MN,moose lake,Moose Lake,46.450299,-92.760955,census_place
 MN,mora,Mora,45.876981,-93.290284,census_place
 MN,motley,Motley,46.334754,-94.642772,census_place
@@ -1604,9 +1641,11 @@ MN,zumbrota,Zumbrota,44.295165,-92.67287,census_place
 MO,alexandria,Alexandria,40.359887,-91.459398,census_place
 MO,aurora,Aurora,36.967436,-93.718596,census_place
 MO,barnhart,Barnhart,38.336604,-90.403095,census_place
+MO,bates city,Bates City,39.004760,-94.072321,arcgis_place
 MO,bethany,Bethany,40.268164,-94.029822,census_place
 MO,bevier,Bevier,39.751433,-92.56388,census_place
 MO,bloomsdale,Bloomsdale,38.014442,-90.220352,census_place
+MO,bois d arc,Bois D Arc,37.257451,-93.507440,arcgis_place
 MO,bolivar,Bolivar,37.606697,-93.416709,census_place
 MO,boonville,Boonville,38.961439,-92.746203,census_place
 MO,bowling green,Bowling Green,39.344774,-91.202488,census_place
@@ -1661,6 +1700,7 @@ MO,joplin,Joplin,37.075218,-94.501259,census_place
 MO,kansas,Kansas City,39.09973,-94.57857,geonames
 MO,kearney,Kearney,39.355111,-94.35858,census_place
 MO,king,King City,36.778888,-91.187906,census_cousub
+MO,kingdom city,Kingdom City,38.941252,-91.940411,arcgis_place
 MO,koshkonong,Koshkonong,36.597444,-91.645953,census_place
 MO,la plata,La Plata,40.023952,-92.490779,census_place
 MO,laddonia,Laddonia,39.242798,-91.642566,census_place
@@ -1711,6 +1751,7 @@ MO,qulin,Qulin,36.595255,-90.246295,census_place
 MO,republic,Republic,37.168552,-93.413061,census_place
 MO,rich hill,Rich Hill,38.095871,-94.363462,census_place
 MO,richland,Richland,37.861142,-92.399744,census_place
+MO,ridgedale,Ridgedale,36.527352,-93.253985,arcgis_place
 MO,rock port,Rock Port,40.410911,-95.533087,census_place
 MO,rogersville,Rogersville,37.114847,-93.074686,census_place
 MO,rolla,Rolla,37.94594,-91.761202,census_place
@@ -1749,6 +1790,7 @@ MO,windsor,Windsor,38.532265,-93.522945,census_place
 MO,winston,Winston,39.869946,-94.141744,census_place
 MS,batesville,Batesville,34.320982,-89.924878,census_place
 MS,beaumont,Beaumont,31.167543,-88.928356,census_place
+MS,belden,Belden,34.293686,-88.799159,arcgis_place
 MS,biloxi,Biloxi,30.426663,-88.935762,census_place
 MS,brookhaven,Brookhaven,31.580567,-90.443386,census_place
 MS,buckatunna,Buckatunna,31.553199,-88.534283,census_place
@@ -1783,6 +1825,7 @@ MS,kosciusko,Kosciusko,33.058169,-89.589364,census_place
 MS,lake,Lake,32.329992,-89.31435,census_place
 MS,lauderdale,Lauderdale,32.510394,-88.526366,census_place
 MS,laurel,Laurel,31.695077,-89.144955,census_place
+MS,lawrence,Lawrence,33.971778,-88.620881,arcgis_place
 MS,leland,Leland,33.404834,-90.890925,census_place
 MS,louisville,Louisville,33.122934,-89.054879,census_place
 MS,lucedale,Lucedale,30.931213,-88.595896,census_place
@@ -1852,6 +1895,7 @@ MT,lewistown,Lewistown,47.05138,-109.452399,census_place
 MT,livingston,Livingston,45.665503,-110.555884,census_place
 MT,lolo,Lolo,46.771857,-114.108453,census_place
 MT,miles,Miles City,46.40834,-105.84056,geonames
+MT,milltown,Milltown,46.871302,-113.881981,arcgis_place
 MT,missoula,Missoula,46.874359,-114.026136,census_place
 MT,moore,Moore,46.974956,-109.695113,census_place
 MT,park,Park City,45.63272,-108.91793,geonames
@@ -1868,6 +1912,7 @@ NC,belhaven,Belhaven,35.542961,-76.623111,census_place
 NC,bethel,Bethel,35.807223,-77.37625,census_place
 NC,bladenboro,Bladenboro,34.54087,-78.79466,census_place
 NC,burgaw,Burgaw,34.551466,-77.923012,census_place
+NC,candler,Candler,35.544414,-82.683552,arcgis_place
 NC,candor,Candor,35.296389,-79.732521,census_place
 NC,charlotte,Charlotte,35.209045,-80.83099,census_place
 NC,chocowinity,Chocowinity,35.51464,-77.10147,census_place
@@ -1894,6 +1939,7 @@ NC,graham,Graham,36.056356,-79.389436,census_place
 NC,grantsboro,Grantsboro,35.144868,-76.844682,census_place
 NC,greensboro,Greensboro,36.09485,-79.823624,census_place
 NC,greenville,Greenville,35.596431,-77.375256,census_place
+NC,hamptonville,Hamptonville,36.095917,-80.771435,arcgis_place
 NC,harrisburg,Harrisburg,35.307549,-80.645617,census_place
 NC,haw river,Haw River,36.091898,-79.358943,census_place
 NC,hendersonville,Hendersonville,35.324302,-82.456282,census_place
@@ -1911,6 +1957,7 @@ NC,leland,Leland,34.222977,-78.044659,census_place
 NC,lewiston woodville,Lewiston Woodville,36.114886,-77.179554,census_place
 NC,lexington,Lexington,35.79718,-80.274285,census_place
 NC,lillington,Lillington,35.41308,-78.811703,census_place
+NC,linwood,Linwood,35.753970,-80.315660,arcgis_place
 NC,lumberton,Lumberton,34.630608,-79.018601,census_place
 NC,marion,Marion,35.677565,-82.001288,census_place
 NC,maxton,Maxton,34.7365,-79.352731,census_place
@@ -1924,6 +1971,7 @@ NC,mt airy,Mount Airy,36.508487,-80.614538,census_place
 NC,new bern,New Bern,35.095857,-77.070531,census_place
 NC,newport,Newport,34.770703,-76.879076,census_place
 NC,newton,Newton,35.662162,-81.232269,census_place
+NC,oak city,Oak City,35.964233,-77.303170,arcgis_place
 NC,pilot mtain,Pilot Mountain,36.383939,-80.47422,census_place
 NC,pinetops,Pinetops,35.791136,-77.637775,census_place
 NC,pleasant hill,Pleasant Hill,36.254037,-80.894621,census_place
@@ -1951,6 +1999,7 @@ NC,spring lake,Spring Lake,35.18459,-78.994722,census_place
 NC,statesville,Statesville,35.785493,-80.872962,census_place
 NC,stedman,Stedman,35.013483,-78.700121,census_place
 NC,stokesdale,Stokesdale,36.228073,-79.977413,census_place
+NC,supply,Supply,34.014547,-78.268660,arcgis_place
 NC,swansboro,Swansboro,34.693583,-77.134274,census_place
 NC,tar heel,Tar Heel,34.733896,-78.790896,census_place
 NC,troutman,Troutman,35.700462,-80.887702,census_place
@@ -1969,6 +2018,8 @@ NC,williamston,Williamston,35.846539,-77.066078,census_place
 NC,wilmington,Wilmington,34.209225,-77.885767,census_place
 NC,wilson,Wilson,35.731488,-77.93075,census_place
 NC,windsor,Windsor,35.993023,-76.939923,census_place
+NC,winnabow,Winnabow,34.114408,-78.091571,arcgis_place
+NC,winston salem,Winston Salem,36.096261,-80.243735,arcgis_place
 NC,winton,Winton,36.389448,-76.934729,census_place
 NC,youngsville,Youngsville,36.019555,-78.485861,census_place
 ND,alexander,Alexander,47.838058,-103.643203,census_place
@@ -1986,6 +2037,7 @@ ND,dunseith,Dunseith,48.813033,-100.062233,census_place
 ND,fargo,Fargo,46.8647,-96.82908,census_place
 ND,fessenden,Fessenden,47.649308,-99.627008,census_place
 ND,grand forks,Grand Forks,47.919595,-97.087328,census_place
+ND,grassy butte,Grassy Butte,47.394151,-103.244479,arcgis_place
 ND,hankinson,Hankinson,46.073987,-96.891008,census_place
 ND,harwood,Harwood,46.977008,-96.881035,census_place
 ND,jamestown,Jamestown,46.905851,-98.693579,census_place
@@ -2101,6 +2153,7 @@ NH,portsmouth,Portsmouth,43.060594,-70.780349,census_place
 NH,raymond,Raymond,43.035577,-71.175454,census_place
 NH,walpole,Walpole,43.078344,-72.424804,census_place
 NH,warner,Warner,43.284261,-71.824059,census_place
+NH,west chesterfield,West Chesterfield,42.893037,-72.501726,arcgis_place
 NJ,avenel,Avenel,40.584334,-74.271626,census_place
 NJ,bloomsbury,Bloomsbury,40.656886,-75.076225,census_place
 NJ,bordentown,Bordentown,40.149693,-74.707679,census_place
@@ -2119,6 +2172,7 @@ NJ,east brunswick,East Brunswick,40.426249,-74.418244,census_cousub
 NJ,east rutherford,East Rutherford,40.817097,-74.085024,census_place
 NJ,edison,Edison,40.504396,-74.348843,census_cousub
 NJ,elizabeth,Elizabeth,40.666367,-74.193503,census_place
+NJ,elizabethport,Elizabethport,40.650100,-74.187090,arcgis_place
 NJ,fairfield,Fairfield,39.372316,-75.238721,census_cousub
 NJ,flemington,Flemington,40.508641,-74.859869,census_place
 NJ,franklinville,Franklinville,39.618004,-75.072981,census_place
@@ -2167,7 +2221,9 @@ NM,belen,Belen,34.766572,-106.808512,census_place
 NM,bernalillo,Bernalillo,35.312363,-106.554104,census_place
 NM,carlsbad,Carlsbad,32.40079,-104.241012,census_place
 NM,carrizozo,Carrizozo,33.643341,-105.841132,census_place
+NM,casa blanca,Casa Blanca,35.051964,-107.468259,arcgis_place
 NM,clayton,Clayton,36.446033,-103.148863,census_place
+NM,clines corners,Clines Corners,35.009422,-105.667064,arcgis_place
 NM,clovis,Clovis,34.438569,-103.194194,census_place
 NM,deming,Deming,32.263076,-107.75249,census_place
 NM,eunice,Eunice,32.436147,-103.149043,census_place
@@ -2190,6 +2246,7 @@ NM,melrose,Melrose,34.429478,-103.629365,census_place
 NM,milan,Milan,35.196782,-107.892371,census_place
 NM,moriarty,Moriarty,35.003368,-106.044427,census_place
 NM,portales,Portales,34.177289,-103.355084,census_place
+NM,pueblo of acoma,Pueblo Of Acoma,34.897115,-107.577409,arcgis_place
 NM,raton,Raton,36.884966,-104.439572,census_place
 NM,roswell,Roswell,33.373442,-104.529393,census_place
 NM,san jon,San Jon,35.111299,-103.336299,census_place
@@ -2198,6 +2255,7 @@ NM,santa teresa,Santa Teresa,31.87136,-106.673424,census_place
 NM,springer,Springer,36.365411,-104.600218,census_place
 NM,tatum,Tatum,33.255394,-103.310822,census_place
 NM,texico,Texico,34.389212,-103.050682,census_place
+NM,tinnie,Tinnie,33.370086,-105.226590,arcgis_place
 NM,tucumcari,Tucumcari,35.170291,-103.705046,census_place
 NM,tularosa,Tularosa,33.075001,-106.017299,census_place
 NM,vado,Vado,32.127881,-106.657073,census_place
@@ -2215,6 +2273,7 @@ NV,henderson,Henderson,36.008958,-115.0268,census_place
 NV,imlay,Imlay,40.658106,-118.144098,census_place
 NV,indian springs,Indian Springs,36.571844,-115.720313,census_place
 NV,jackpot,Jackpot,41.979455,-114.664598,census_place
+NV,jean,Jean,35.782173,-115.331259,arcgis_place
 NV,las vegas,Las Vegas,36.233499,-115.264037,census_place
 NV,lovelock,Lovelock,40.178738,-118.477442,census_place
 NV,mc dermitt,MC DERMITT,41.990328,-117.720796,census_place
@@ -2244,6 +2303,8 @@ NY,campbell,Campbell,42.235043,-77.193694,census_place
 NY,canaan,Canaan,42.403004,-73.456777,census_cousub
 NY,canajoharie,Canajoharie,42.89908,-74.567869,census_place
 NY,canastota,Canastota,43.084149,-75.755495,census_place
+NY,castle creek,Castle Creek,42.227663,-75.918232,arcgis_place
+NY,castleton on hudson,Castleton On Hudson,42.531137,-73.745895,arcgis_place
 NY,cayuta,Cayuta,42.271993,-76.684886,census_cousub
 NY,central square,Central Square,43.285986,-76.141879,census_place
 NY,champlain,Champlain,44.988281,-73.432429,census_place
@@ -2256,8 +2317,13 @@ NY,elmira,Elmira,42.093388,-76.80961,census_place
 NY,ft ann,Fort Ann,43.415731,-73.490513,census_place
 NY,ft edward,Fort Edward,43.268618,-73.582617,census_place
 NY,fultonville,Fultonville,42.946229,-74.369778,census_place
+NY,gansevoort,Gansevoort,43.196127,-73.651653,arcgis_place
+NY,glenmont,Glenmont,42.604856,-73.769872,arcgis_place
+NY,harpursville,Harpursville,42.178510,-75.624780,arcgis_place
 NY,henrietta,Henrietta,43.054316,-77.640078,census_cousub
+NY,hogansburg,Hogansburg,44.972464,-74.663149,arcgis_place
 NY,horseheads,Horseheads,42.168632,-76.829658,census_place
+NY,irving,Irving,42.563538,-79.113292,arcgis_place
 NY,islandia,Islandia,40.806862,-73.171084,census_place
 NY,jamestown,Jamestown,42.097603,-79.236135,census_place
 NY,jordan,Jordan,43.067069,-76.47292,census_place
@@ -2271,6 +2337,7 @@ NY,mc graw,Mc Graw,42.593765,-76.097502,census_place
 NY,medford,Medford,40.821979,-72.985918,census_place
 NY,montezuma,Montezuma,43.013147,-76.698035,census_cousub
 NY,montgomery,Montgomery,41.521266,-74.238661,census_place
+NY,new hampton,New Hampton,41.406333,-74.401739,arcgis_place
 NY,newburgh,Newburgh,41.503249,-74.01964,census_place
 NY,niagara falls,Niagara Falls,43.092841,-79.014743,census_place
 NY,nichols,Nichols,42.020017,-76.370402,census_place
@@ -2300,9 +2367,11 @@ NY,utica,Utica,43.096382,-75.225983,census_place
 NY,waterloo,Waterloo,42.904586,-76.859023,census_place
 NY,watertown,Watertown,43.973292,-75.910039,census_place
 NY,weedsport,Weedsport,43.048124,-76.563607,census_place
+NY,west coxsackie,West Coxsackie,42.362258,-73.826883,arcgis_place
 NY,wolcott,Wolcott,43.222785,-76.812133,census_place
 NY,yorkshire,Yorkshire,42.523364,-78.475525,census_place
 OH,akron,Akron,41.080456,-81.521429,census_place
+OH,alvada,Alvada,41.050213,-83.401559,arcgis_place
 OH,amherst,Amherst,41.405329,-82.231725,census_place
 OH,anna,Anna,40.395364,-84.175659,census_place
 OH,ashland,Ashland,40.867068,-82.315152,census_place
@@ -2343,6 +2412,7 @@ OH,dayton,Dayton,39.784743,-84.199632,census_place
 OH,delaware,Delaware,40.286476,-83.074864,census_place
 OH,delphos,Delphos,40.846581,-84.336474,census_place
 OH,delta,Delta,41.576095,-84.009587,census_place
+OH,diamond,Diamond,41.098755,-81.024341,arcgis_place
 OH,dover,Dover,40.530048,-81.481028,census_place
 OH,eaton,Eaton,39.750107,-84.634469,census_place
 OH,edon,Edon,41.556168,-84.769373,census_place
@@ -2375,6 +2445,7 @@ OH,lebanon,Lebanon,39.425551,-84.213189,census_place
 OH,lima,Lima,40.740679,-84.112091,census_place
 OH,lockbourne,Lockbourne,39.8089,-82.987294,census_place
 OH,london,London,39.892845,-83.438875,census_place
+OH,lore city,Lore City,39.984790,-81.458612,arcgis_place
 OH,lowellville,Lowellville,41.037167,-80.54218,census_place
 OH,madison,Madison,41.772258,-81.052983,census_place
 OH,malvern,Malvern,40.689494,-81.180409,census_place
@@ -2405,6 +2476,7 @@ OH,newcomerstown,Newcomerstown,40.275264,-81.596034,census_place
 OH,newton falls,Newton Falls,41.192553,-80.967979,census_place
 OH,north baltimore,North Baltimore,41.179755,-83.668259,census_place
 OH,north canton,North Canton,40.874146,-81.397134,census_place
+OH,north jackson,North Jackson,41.100131,-80.857163,arcgis_place
 OH,north lima,North Lima,40.947372,-80.664007,census_place
 OH,norwalk,Norwalk,41.244573,-82.60895,census_place
 OH,oregon,Oregon,41.655956,-83.438325,census_place
@@ -2413,6 +2485,7 @@ OH,parkman,Parkman,41.372206,-81.055012,census_place
 OH,paulding,Paulding,41.142663,-84.582657,census_place
 OH,perrysburg,Perrysburg,41.538986,-83.644132,census_place
 OH,port clinton,Port Clinton,41.509718,-82.938339,census_place
+OH,quaker city,Quaker City,39.970145,-81.298279,arcgis_place
 OH,ravenna,Ravenna,41.161567,-81.242058,census_place
 OH,richfield,Richfield,41.233132,-81.643941,census_place
 OH,rittman,Rittman,40.973373,-81.784583,census_place
@@ -2525,6 +2598,7 @@ OK,pryor,Pryor,36.30843,-95.31691,geonames
 OK,randlett,Randlett,34.177347,-98.463921,census_place
 OK,red rock,Red Rock,36.460071,-97.179608,census_place
 OK,roland,Roland,35.414074,-94.514853,census_place
+OK,s coffeyville,S Coffeyville,36.994694,-95.620482,arcgis_place
 OK,sapulpa,Sapulpa,36.004206,-96.123275,census_place
 OK,sayre,Sayre,35.295653,-99.628239,census_place
 OK,seiling,Seiling,36.144651,-98.925437,census_place
@@ -2585,9 +2659,12 @@ PA,bensalem,Bensalem,40.106196,-74.943689,census_cousub
 PA,bentleyville,Bentleyville,40.117846,-80.00442,census_place
 PA,bethel,Bethel,40.476483,-76.28797,census_place
 PA,blairsville,Blairsville,40.43249,-79.259881,census_place
+PA,blakeslee,Blakeslee,41.092708,-75.592654,arcgis_place
 PA,bloomsburg,Bloomsburg,41.002717,-76.45658,census_place
 PA,blossburg,Blossburg,41.679525,-77.068951,census_place
 PA,bowmansville,Bowmansville,40.20173,-76.02103,census_place
+PA,breezewood,Breezewood,39.996383,-78.242435,arcgis_place
+PA,brogue,Brogue,39.872277,-76.484596,arcgis_place
 PA,brookville,Brookville,41.161676,-79.082652,census_place
 PA,carlisle,Carlisle,40.199994,-77.204149,census_place
 PA,chambersburg,Chambersburg,39.931433,-77.655642,census_place
@@ -2602,6 +2679,7 @@ PA,croydon,Croydon,40.090348,-74.896679,census_place
 PA,dalton,Dalton,41.53761,-75.73827,census_place
 PA,donegal,Donegal,40.11202,-79.380772,census_place
 PA,douglassville,Douglassville,40.259899,-75.724228,census_place
+PA,drums,Drums,41.016738,-75.998142,arcgis_place
 PA,du bois,Du Bois,41.122269,-78.756154,census_place
 PA,duncannon,Duncannon,40.395178,-77.02773,census_place
 PA,duncansville,Duncansville,40.426307,-78.43026,census_place
@@ -2613,15 +2691,18 @@ PA,eighty four,Eighty Four,40.177698,-80.130298,census_place
 PA,elverson,Elverson,40.153719,-75.830826,census_place
 PA,emlenton,Emlenton,41.180245,-79.70855,census_place
 PA,erie,Erie,42.116594,-80.073503,census_place
+PA,etters,Etters,40.152410,-76.818900,arcgis_place
 PA,everett,Everett,40.010867,-78.355903,census_place
 PA,fairless hills,Fairless Hills,40.177667,-74.85096,census_place
 PA,falls creek,Falls Creek,41.141959,-78.806947,census_place
 PA,fayetteville,Fayetteville,39.911433,-77.5651,census_place
+PA,feasterville trevose,Feasterville Trevose,40.152420,-74.986550,arcgis_place
 PA,fleetwood,Fleetwood,40.456503,-75.821579,census_place
 PA,gap,Gap,39.989889,-76.021247,census_place
 PA,gettysburg,Gettysburg,39.830597,-77.234147,census_place
 PA,gouldsboro,Gouldsboro,41.245668,-75.441703,census_place
 PA,greencastle,Greencastle,39.79067,-77.726674,census_place
+PA,greentown,Greentown,41.323279,-75.306377,arcgis_place
 PA,hamburg,Hamburg,40.556225,-75.982357,census_place
 PA,harford,Harford,41.781996,-75.706221,census_place
 PA,harrisburg,Harrisburg,40.275891,-76.88502,census_place
@@ -2634,6 +2715,7 @@ PA,jonestown,Jonestown,41.126731,-76.309451,census_place
 PA,kane,Kane,41.663008,-78.809016,census_place
 PA,king of prussia,King Of Prussia,40.096029,-75.379074,census_place
 PA,kutztown,Kutztown,40.521313,-75.777288,census_place
+PA,lake ariel,Lake Ariel,41.453471,-75.383658,arcgis_place
 PA,lamar,Lamar,41.010035,-77.523444,census_place
 PA,lancaster,Lancaster,40.042061,-76.30099,census_place
 PA,lawrenceville,Lawrenceville,41.996136,-77.130392,census_place
@@ -2650,6 +2732,7 @@ PA,marietta,Marietta,40.057043,-76.551723,census_place
 PA,mc kees rocks,Mc Kees Rocks,40.469019,-80.063328,census_place
 PA,mechanicsburg,Mechanicsburg,40.211404,-77.00593,census_place
 PA,mercersburg,Mercersburg,39.831886,-77.90289,census_place
+PA,middlebury center,Middlebury Center,41.843658,-77.274777,arcgis_place
 PA,middletown,Middletown,40.200888,-76.729183,census_place
 PA,mifflintown,Mifflintown,40.571174,-77.39514,census_place
 PA,mifflinville,Mifflinville,41.030711,-76.302779,census_place
@@ -2696,6 +2779,7 @@ PA,snow shoe,Snow Shoe,41.02765,-77.94972,census_place
 PA,somerset,Somerset,40.00503,-79.077855,census_place
 PA,stockertown,Stockertown,40.754917,-75.262935,census_place
 PA,strasburg,Strasburg,39.984516,-76.186183,census_place
+PA,tafton,Tafton,41.404830,-75.183156,arcgis_place
 PA,tamaqua,Tamaqua,40.804055,-75.926617,census_place
 PA,towanda,Towanda,41.770945,-76.446503,census_place
 PA,troy,Troy,41.783315,-76.792222,census_place
@@ -2703,6 +2787,7 @@ PA,tunkhannock,Tunkhannock,41.541084,-75.949058,census_place
 PA,uniontown,Uniontown,39.899302,-79.724529,census_place
 PA,verona,Verona,40.505672,-79.841947,census_place
 PA,warren,Warren,41.842916,-79.143865,census_place
+PA,waterfall,Waterfall,40.130053,-78.068633,arcgis_place
 PA,wayne,Wayne,40.039604,-75.39266,census_place
 PA,waynesburg,Waynesburg,39.898255,-80.185537,census_place
 PA,white haven,White Haven,41.0597,-75.786946,census_place
@@ -2781,6 +2866,7 @@ SC,ravenel,Ravenel,32.776278,-80.231948,census_place
 SC,richburg,Richburg,34.716622,-81.019578,census_place
 SC,rock hill,Rock Hill,34.938216,-81.019177,census_place
 SC,roebuck,Roebuck,34.878987,-81.964442,census_place
+SC,round o,Round O,32.937929,-80.540863,arcgis_place
 SC,st george,Saint George,33.186073,-80.57946,census_place
 SC,st matthews,Saint Matthews,33.66464,-80.778753,census_place
 SC,st stephen,Saint Stephen,33.403424,-79.92557,census_place
@@ -2840,11 +2926,13 @@ SD,watertown,Watertown,44.909188,-97.155685,census_place
 SD,winfred,Winfred,43.998795,-97.361614,census_place
 SD,wolsey,Wolsey,44.410763,-98.473892,census_place
 SD,yankton,Yankton,42.889751,-97.392687,census_place
+TN,antioch,Antioch,36.050785,-86.646914,arcgis_place
 TN,ardmore,Ardmore,35.004441,-86.850713,census_place
 TN,athens,Athens,35.456809,-84.604522,census_place
 TN,baxter,Baxter,36.153678,-85.634922,census_place
 TN,bristol,Bristol,36.558549,-82.217001,census_place
 TN,bulls gap,Bulls Gap,36.261636,-83.078843,census_place
+TN,cedar grove,Cedar Grove,35.644299,-86.626919,arcgis_place
 TN,charleston,Charleston,35.285693,-84.760797,census_place
 TN,chattanooga,Chattanooga,35.065958,-85.248386,census_place
 TN,christiana,Christiana,35.719269,-86.412922,census_place
@@ -2857,8 +2945,10 @@ TN,cornersville,Cornersville,35.363395,-86.858376,census_place
 TN,cross plains,Cross Plains,36.541247,-86.676636,census_place
 TN,crossville,Crossville,35.953422,-85.030249,census_place
 TN,crump,Crump,35.224859,-88.330789,census_place
+TN,cumberland city,Cumberland City,36.392401,-87.642243,arcgis_place
 TN,dandridge,Dandridge,36.030124,-83.429831,census_place
 TN,dayton,Dayton,35.495406,-85.008652,census_place
+TN,denmark,Denmark,35.532848,-89.000866,arcgis_place
 TN,dickson,Dickson,36.06332,-87.368842,census_place
 TN,dyersburg,Dyersburg,36.046823,-89.37797,census_place
 TN,fairview,Fairview,35.982389,-87.12702,census_place
@@ -2867,14 +2957,19 @@ TN,franklin,Franklin,35.914025,-86.852161,census_place
 TN,goodlettsville,Goodlettsville,36.33303,-86.704229,census_place
 TN,gordonsville,Gordonsville,36.186129,-85.93149,census_place
 TN,greeneville,Greeneville,36.168016,-82.819669,census_place
+TN,hartford,Hartford,35.816442,-83.144677,arcgis_place
+TN,heiskell,Heiskell,36.081853,-84.054135,arcgis_place
 TN,hillsboro,Hillsboro,35.404432,-85.954094,census_place
 TN,holladay,Holladay,35.87195,-88.144936,census_place
+TN,hurricane mills,Hurricane Mills,35.971520,-87.781233,arcgis_place
 TN,jackson,Jackson,35.654148,-88.834972,census_place
 TN,jasper,Jasper,35.068255,-85.621162,census_place
+TN,joelton,Joelton,36.314032,-86.868174,arcgis_place
 TN,kingsport,Kingsport,36.51937,-82.543393,census_place
 TN,kingston,Kingston,35.872669,-84.504486,census_place
 TN,kingston springs,Kingston Springs,36.081868,-87.108965,census_place
 TN,knoxville,Knoxville,35.97068,-83.94927,census_place
+TN,kodak,Kodak,35.974531,-83.627041,arcgis_place
 TN,la vergne,La Vergne,36.022237,-86.559384,census_place
 TN,lawrenceburg,Lawrenceburg,35.249713,-87.332502,census_place
 TN,lebanon,Lebanon,36.199381,-86.344634,census_place
@@ -2895,6 +2990,7 @@ TN,nashville,Nashville,36.1718,-86.785002,census_place
 TN,newport,Newport,35.961624,-83.197624,census_place
 TN,niota,Niota,35.517166,-84.549854,census_place
 TN,paris,Paris,36.292739,-88.308057,census_place
+TN,pioneer,Pioneer,36.434770,-84.315616,arcgis_place
 TN,pleasant view,Pleasant View,36.389266,-87.045493,census_place
 TN,portland,Portland,36.597486,-86.526621,census_place
 TN,pulaski,Pulaski,35.192988,-87.034734,census_place
@@ -3044,6 +3140,7 @@ TX,grand prairie,Grand Prairie,32.686108,-97.020804,census_place
 TX,haltom,Haltom City,32.79957,-97.26918,geonames
 TX,hamilton,Hamilton,31.700387,-98.119669,census_place
 TX,hamshire,Hamshire,29.854808,-94.320712,census_place
+TX,hankamer,Hankamer,29.886047,-94.606291,arcgis_place
 TX,harlingen,Harlingen,26.191204,-97.697383,census_place
 TX,harrold,Harrold,34.06757,-99.033091,census_place
 TX,haskell,Haskell,33.159775,-99.732032,census_place
@@ -3112,6 +3209,7 @@ TX,marlin,Marlin,31.308039,-96.89318,census_place
 TX,marshall,Marshall,32.539159,-94.353173,census_place
 TX,mason,Mason,30.747713,-99.228603,census_place
 TX,mathis,Mathis,28.090918,-97.817048,census_place
+TX,maxwell,Maxwell,29.877937,-97.795425,arcgis_place
 TX,mcallen,Mcallen,26.224966,-98.246083,census_place
 TX,memphis,Memphis,34.726734,-100.541655,census_place
 TX,mentone,Mentone,31.707438,-103.598875,census_place
@@ -3147,6 +3245,7 @@ TX,odonnell,Odonnell,32.965202,-101.830842,census_place
 TX,olmito,Olmito,26.027593,-97.540059,census_place
 TX,orange,Orange,30.123528,-93.754548,census_place
 TX,orange grove,Orange Grove,27.956203,-97.938553,census_place
+TX,orla,Orla,31.825234,-103.908922,arcgis_place
 TX,ozona,Ozona,30.707399,-101.206059,census_place
 TX,paige,Paige,30.212944,-97.125841,census_place
 TX,palmer,Palmer,32.425136,-96.667109,census_place
@@ -3176,6 +3275,7 @@ TX,rice,Rice,32.23926,-96.497137,census_place
 TX,rio grande,Rio Grande City,26.37979,-98.8203,geonames
 TX,riviera,Riviera,27.299534,-97.79809,census_place
 TX,roanoke,Roanoke,33.014743,-97.229034,census_place
+TX,roans prairie,Roans Prairie,30.584546,-95.944103,arcgis_place
 TX,robert lee,Robert Lee,31.895705,-100.485006,census_place
 TX,robstown,Robstown,27.793971,-97.669163,census_place
 TX,rockport,Rockport,28.047649,-97.049971,census_place
@@ -3239,6 +3339,7 @@ TX,vernon,Vernon,34.147664,-99.300427,census_place
 TX,vidor,Vidor,30.128139,-93.991733,census_place
 TX,von ormy,Von Ormy,29.277391,-98.657373,census_place
 TX,waco,Waco,31.557994,-97.18975,census_place
+TX,wall,Wall,31.374301,-100.313961,arcgis_place
 TX,waxahachie,Waxahachie,32.40248,-96.844493,census_place
 TX,weatherford,Weatherford,32.75319,-97.771944,census_place
 TX,weslaco,Weslaco,26.160549,-97.987654,census_place
@@ -3321,11 +3422,15 @@ VA,chesapeake,Chesapeake,36.679376,-76.301788,census_place
 VA,chester,Chester,37.352045,-77.433695,census_place
 VA,chesterfield,Chesterfield,37.37709,-77.50582,geonames
 VA,christiansburg,Christiansburg,37.140663,-80.404512,census_place
+VA,clear brook,Clear Brook,39.257380,-78.102535,arcgis_place
 VA,colonial heights,Colonial Heights,37.261685,-77.396804,census_place
 VA,covington,Covington,37.78106,-79.985434,census_place
+VA,cross junction,Cross Junction,39.320343,-78.293171,arcgis_place
 VA,culpeper,Culpeper,38.470292,-77.999764,census_place
 VA,danville,Danville,36.583334,-79.408071,census_place
 VA,disputanta,Disputanta,37.123551,-77.224856,census_place
+VA,doswell,Doswell,37.845655,-77.464847,arcgis_place
+VA,drewryville,Drewryville,36.715723,-77.306369,arcgis_place
 VA,dublin,Dublin,37.105503,-80.6897,census_place
 VA,duffield,Duffield,36.719629,-82.795967,census_place
 VA,elliston,Elliston,37.223009,-80.215723,census_place
@@ -3336,13 +3441,18 @@ VA,franklin,Franklin,36.684014,-76.941396,census_place
 VA,fredericksburg,Fredericksburg,38.299272,-77.486658,census_place
 VA,front royal,Front Royal,38.924952,-78.183426,census_place
 VA,glade spring,Glade Spring,36.789944,-81.772253,census_place
+VA,gladstone,Gladstone,37.545030,-78.830571,arcgis_place
 VA,gordonsville,Gordonsville,38.135552,-78.187406,census_place
+VA,gum spring,Gum Spring,37.775396,-77.897239,arcgis_place
 VA,hampton,Hampton,37.047961,-76.297293,census_place
 VA,harrisonburg,Harrisonburg,38.436255,-78.873303,census_place
+VA,henrico,Henrico,37.631276,-77.544956,arcgis_place
 VA,hillsville,Hillsville,36.761614,-80.736704,census_place
 VA,hopewell,Hopewell,37.29101,-77.298944,census_place
 VA,keysville,Keysville,37.038989,-78.480437,census_place
 VA,king george,King George,38.279436,-77.184308,census_place
+VA,lambsburg,Lambsburg,36.586101,-80.761402,arcgis_place
+VA,lanexa,Lanexa,37.423474,-76.901422,arcgis_place
 VA,leesburg,Leesburg,39.106396,-77.559195,census_place
 VA,lexington,Lexington,37.782332,-79.44432,census_place
 VA,lorton,Lorton,38.698722,-77.216649,census_place
@@ -3364,15 +3474,22 @@ VA,petersburg,Petersburg,37.20473,-77.392368,census_place
 VA,portsmouth,Portsmouth,36.859339,-76.356973,census_place
 VA,pound,Pound,37.126086,-82.60734,census_place
 VA,powhatan,Powhatan,37.542121,-77.927083,census_place
+VA,providence forge,Providence Forge,37.444690,-77.044238,arcgis_place
+VA,quinton,Quinton,37.533344,-77.124251,arcgis_place
+VA,raphine,Raphine,37.932664,-79.230311,arcgis_place
 VA,richmond,Richmond,37.531399,-77.476009,census_place
 VA,ridgeway,Ridgeway,36.578174,-79.85829,census_place
 VA,roanoke,Roanoke,37.278458,-79.958174,census_place
+VA,rockville,Rockville,37.722576,-77.703061,arcgis_place
 VA,rocky mt,Rocky Mount,37.004398,-79.884762,census_place
+VA,rosedale,Rosedale,37.583466,-77.466060,arcgis_place
 VA,ruckersville,Ruckersville,38.228054,-78.377478,census_place
 VA,rural retreat,Rural Retreat,36.905132,-81.27725,census_place
 VA,rustburg,Rustburg,37.272189,-79.100105,census_place
+VA,ruther glen,Ruther Glen,37.930189,-77.458746,arcgis_place
 VA,salem,Salem,37.285333,-80.055241,census_place
 VA,sandston,Sandston,37.513062,-77.313008,census_place
+VA,skippers,Skippers,36.605845,-77.562547,arcgis_place
 VA,south boston,South Boston,36.711825,-78.913354,census_place
 VA,south hill,South Hill,36.725662,-78.128886,census_place
 VA,springfield,Springfield,38.781571,-77.183921,census_place
@@ -3381,13 +3498,16 @@ VA,sterling,Sterling,39.004733,-77.405368,census_place
 VA,stony creek,Stony Creek,36.94801,-77.400067,census_place
 VA,suffolk,Suffolk,36.697157,-76.634781,census_place
 VA,toms brook,Toms Brook,38.946542,-78.440046,census_place
+VA,townsend,Townsend,38.283078,-77.491088,arcgis_place
 VA,troutville,Troutville,37.416654,-79.878096,census_place
+VA,troy,Troy,37.976493,-78.236564,arcgis_place
 VA,virginia beach,Virginia Beach,36.779525,-76.029142,census_place
 VA,warfield,Warfield,36.895984,-77.818997,census_place
 VA,warrenton,Warrenton,38.717817,-77.797316,census_place
 VA,warsaw,Warsaw,37.960351,-76.76095,census_place
 VA,waynesboro,Waynesboro,38.067157,-78.90142,census_place
 VA,winchester,Winchester,39.173869,-78.176356,census_place
+VA,woodford,Woodford,38.113352,-77.409248,arcgis_place
 VA,wytheville,Wytheville,36.953385,-81.088438,census_place
 VT,alburgh,Alburgh,44.976728,-73.30257,census_place
 VT,bellows falls,Bellows Falls,43.134554,-72.459088,census_place
@@ -3476,6 +3596,7 @@ WI,cedar grove,Cedar Grove,43.568247,-87.822969,census_place
 WI,chilton,Chilton,44.030188,-88.161667,census_place
 WI,chippewa falls,Chippewa Falls,44.934653,-91.389165,census_place
 WI,clintonville,Clintonville,44.62212,-88.751714,census_place
+WI,colgate,Colgate,43.197178,-88.202016,arcgis_place
 WI,coloma,Coloma,44.038651,-89.531148,census_place
 WI,columbus,Columbus,43.336805,-89.029988,census_place
 WI,combined locks,Combined Locks,44.261995,-88.309534,census_place
@@ -3523,6 +3644,7 @@ WI,kieler,Kieler,42.582306,-90.605183,census_place
 WI,la crosse,La Crosse,43.824685,-91.224616,census_place
 WI,ladysmith,Ladysmith,45.460974,-91.097573,census_place
 WI,lake mills,Lake Mills,43.077639,-88.906411,census_place
+WI,larsen,Larsen,44.191563,-88.624055,arcgis_place
 WI,lena,Lena,44.953037,-88.047325,census_place
 WI,little chute,Little Chute,44.291128,-88.320399,census_place
 WI,lomira,Lomira,43.594248,-88.443216,census_place
@@ -3639,17 +3761,21 @@ WV,gassaway,Gassaway,38.666723,-80.770361,census_place
 WV,huntington,Huntington,38.410651,-82.434689,census_place
 WV,hurricane,Hurricane,38.427474,-82.018082,census_place
 WV,inwood,Inwood,39.353822,-78.055191,census_place
+WV,ivydale,Ivydale,38.532571,-81.038050,arcgis_place
 WV,jane lew,Jane Lew,39.110783,-80.408009,census_place
+WV,kearneysville,Kearneysville,39.387768,-77.885748,arcgis_place
 WV,martinsburg,Martinsburg,39.457769,-77.978212,census_place
 WV,mineral wells,Mineral Wells,39.181198,-81.513616,census_place
 WV,moorefield,Moorefield,39.067419,-78.962411,census_place
 WV,morgantown,Morgantown,39.637487,-79.946856,census_place
+WV,mt nebo,Mount Nebo,38.200058,-80.851010,arcgis_place
 WV,new martinsville,New Martinsville,39.645553,-80.86267,census_place
 WV,nitro,Nitro,38.411614,-81.807811,census_place
 WV,parkersburg,Parkersburg,39.261278,-81.54335,census_place
 WV,richwood,Richwood,38.222444,-80.537959,census_place
 WV,ripley,Ripley,38.821616,-81.709312,census_place
 WV,sutton,Sutton,38.667772,-80.713461,census_place
+WV,teays,Teays,38.441760,-81.952910,arcgis_place
 WV,valley grove,Valley Grove,40.086261,-80.577049,census_place
 WV,west union,West Union,39.296785,-80.77602,census_place
 WY,alpine,Alpine,43.160393,-111.014752,census_place

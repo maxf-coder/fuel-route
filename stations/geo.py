@@ -1,11 +1,15 @@
-"""State bounding boxes used by the offline geocoding pipeline.
+"""Shared geographic bounds and helpers for the offline geocoding pipeline.
 
-Format: state -> (min_lat, max_lat, min_lon, max_lon).
-
-The boxes are intentionally a little generous. Every matched coordinate is
-still checked against the contiguous USA and the station's own state before
+The state boxes are intentionally a little generous. Every matched coordinate
+is still checked against the contiguous USA and the station's own state before
 it is saved.
 """
+
+import re
+import unicodedata
+
+USA_BBOX = (24.0, 49.5, -125.0, -66.0)
+STATE_MARGIN = 0.1
 
 STATE_BBOXES: dict[str, tuple[float, float, float, float]] = {
     "AL": (30.2472, 35.0012, -88.4711, -84.8892),
@@ -58,3 +62,82 @@ STATE_BBOXES: dict[str, tuple[float, float, float, float]] = {
     "WV": (37.2029, 40.637, -82.6217, -77.7199),
     "WY": (40.9984, 45.0021, -111.0525, -104.053),
 }
+
+STATE_NAMES: dict[str, str] = {
+    "AL": "Alabama",
+    "AZ": "Arizona",
+    "AR": "Arkansas",
+    "CA": "California",
+    "CO": "Colorado",
+    "CT": "Connecticut",
+    "DE": "Delaware",
+    "DC": "District of Columbia",
+    "FL": "Florida",
+    "GA": "Georgia",
+    "ID": "Idaho",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "KY": "Kentucky",
+    "LA": "Louisiana",
+    "ME": "Maine",
+    "MD": "Maryland",
+    "MA": "Massachusetts",
+    "MI": "Michigan",
+    "MN": "Minnesota",
+    "MS": "Mississippi",
+    "MO": "Missouri",
+    "MT": "Montana",
+    "NE": "Nebraska",
+    "NV": "Nevada",
+    "NH": "New Hampshire",
+    "NJ": "New Jersey",
+    "NM": "New Mexico",
+    "NY": "New York",
+    "NC": "North Carolina",
+    "ND": "North Dakota",
+    "OH": "Ohio",
+    "OK": "Oklahoma",
+    "OR": "Oregon",
+    "PA": "Pennsylvania",
+    "RI": "Rhode Island",
+    "SC": "South Carolina",
+    "SD": "South Dakota",
+    "TN": "Tennessee",
+    "TX": "Texas",
+    "UT": "Utah",
+    "VT": "Vermont",
+    "VA": "Virginia",
+    "WA": "Washington",
+    "WV": "West Virginia",
+    "WI": "Wisconsin",
+    "WY": "Wyoming",
+}
+
+
+def inside_usa(lat: float, lon: float) -> bool:
+    min_lat, max_lat, min_lon, max_lon = USA_BBOX
+    return min_lat <= lat <= max_lat and min_lon <= lon <= max_lon
+
+
+def inside_state(
+    lat: float, lon: float, state: str, margin: float = STATE_MARGIN
+) -> bool:
+    box = STATE_BBOXES.get(state.upper())
+    if box is None:
+        return False
+    min_lat, max_lat, min_lon, max_lon = box
+    return (
+        min_lat - margin <= lat <= max_lat + margin
+        and min_lon - margin <= lon <= max_lon + margin
+    )
+
+
+def normalize_city(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value or "").encode("ascii", "ignore").decode()
+    text = re.sub(r"\([^)]*\)", "", text)
+    text = text.lower().replace("-", " ")
+    text = text.replace("saint", "st").replace("mount", "mt").replace("fort", "ft")
+    text = re.sub(r"[^a-z0-9 ]", "", text)
+    return re.sub(r"\s+", " ", text).strip()

@@ -26,16 +26,13 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
-from stations.geo import STATE_BBOXES
+from stations.geo import inside_state, inside_usa, normalize_city
 from stations.models import Station
 
 # ---------------------------------------------------------------------------
 # Limits and validation
 # ---------------------------------------------------------------------------
 
-USA_LAT_MIN, USA_LAT_MAX = 24.0, 49.5
-USA_LON_MIN, USA_LON_MAX = -125.0, -66.0
-STATE_MARGIN = 0.1
 MAX_CITY_MILES = 50.0
 MAX_POI_MILES = 40.0
 MAX_ADDRESS_MILES = 30.0
@@ -58,21 +55,6 @@ def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float
         + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
     )
     return 2 * radius * math.asin(math.sqrt(a))
-
-
-def inside_usa(lat: float, lon: float) -> bool:
-    return USA_LAT_MIN <= lat <= USA_LAT_MAX and USA_LON_MIN <= lon <= USA_LON_MAX
-
-
-def inside_state(lat: float, lon: float, state: str) -> bool:
-    box = STATE_BBOXES.get(state.upper())
-    if box is None:
-        return False
-    min_lat, max_lat, min_lon, max_lon = box
-    return (
-        min_lat - STATE_MARGIN <= lat <= max_lat + STATE_MARGIN
-        and min_lon - STATE_MARGIN <= lon <= max_lon + STATE_MARGIN
-    )
 
 
 def valid_point(
@@ -154,15 +136,6 @@ _BRANDS: dict[str, tuple[str, ...]] = {
 
 def _ascii(value: str) -> str:
     return unicodedata.normalize("NFKD", value or "").encode("ascii", "ignore").decode()
-
-
-def normalize_city(value: str) -> str:
-    text = _ascii(value)
-    text = re.sub(r"\([^)]*\)", "", text)
-    text = text.lower().replace("-", " ")
-    text = text.replace("saint", "st").replace("mount", "mt").replace("fort", "ft")
-    text = re.sub(r"[^a-z0-9 ]", "", text)
-    return _SPACE_RE.sub(" ", text).strip()
 
 
 def normalize_name(value: str) -> str:
