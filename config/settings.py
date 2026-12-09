@@ -125,6 +125,9 @@ CACHES = {
 # Free upstream services (no API key)
 
 PHOTON_URL = os.environ.get('PHOTON_URL', 'https://photon.komoot.io/api/')
+NOMINATIM_URL = os.environ.get(
+    'NOMINATIM_URL', 'https://nominatim.openstreetmap.org/search'
+)
 OSRM_BASE_URL = os.environ.get(
     'OSRM_BASE_URL', 'https://router.project-osrm.org'
 )
@@ -133,6 +136,10 @@ HTTP_USER_AGENT = os.environ.get(
 )
 HTTP_TIMEOUT_CONNECT = float(os.environ.get('HTTP_TIMEOUT_CONNECT', '5'))
 HTTP_TIMEOUT_READ = float(os.environ.get('HTTP_TIMEOUT_READ', '30'))
+GEOCODE_TIMEOUT_CONNECT = float(
+    os.environ.get('GEOCODE_TIMEOUT_CONNECT', '4')
+)
+GEOCODE_TIMEOUT_READ = float(os.environ.get('GEOCODE_TIMEOUT_READ', '6'))
 GEOCODE_CACHE_SECONDS = int(
     os.environ.get('GEOCODE_CACHE_SECONDS', str(60 * 60 * 24 * 30))
 )

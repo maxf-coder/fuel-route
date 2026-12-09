@@ -33,6 +33,7 @@ def get_json(
     *,
     session: requests.Session | None = None,
     attempts: int = DEFAULT_ATTEMPTS,
+    timeout: tuple[float, float] | None = None,
 ) -> Any:
     """GET a URL and return its JSON body.
 
@@ -40,7 +41,8 @@ def get_json(
     immediately as ``UpstreamClientError`` because retrying it will not help.
     """
     session = session or requests.Session()
-    timeout = (settings.HTTP_TIMEOUT_CONNECT, settings.HTTP_TIMEOUT_READ)
+    if timeout is None:
+        timeout = (settings.HTTP_TIMEOUT_CONNECT, settings.HTTP_TIMEOUT_READ)
     headers = {"User-Agent": settings.HTTP_USER_AGENT}
 
     last_error: Exception | None = None

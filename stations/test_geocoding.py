@@ -1,5 +1,6 @@
 from unittest.mock import patch
 
+from django.conf import settings
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 
@@ -15,6 +16,7 @@ from stations.services.http import UpstreamServerError
 
 @override_settings(
     PHOTON_URL='https://photon.test/api/',
+    NOMINATIM_URL='https://nominatim.test/search',
     GEOCODE_CACHE_SECONDS=60,
 )
 class GeocodingTests(SimpleTestCase):
@@ -81,6 +83,78 @@ class GeocodingTests(SimpleTestCase):
 
         with self.assertRaises(GeocodingError):
             resolve_location('Paris')
+
+    @patch('stations.services.geocoding.get_json')
+    def test_photon_failure_falls_back_to_nominatim(self, get_json):
+        get_json.side_effect = [
+            UpstreamServerError('photon down'),
+            [
+                {
+                    'lat': '36.166',
+                    'lon': '-86.779',
+                    'display_name': 'Nashville, Davidson County, Tennessee',
+                    'address': {
+                        'city': 'Nashville',
+                        'state': 'Tennessee',
+                        'country': 'United States',
+                        'country_code': 'us',
+                    },
+                }
+            ],
+        ]
+
+        place = resolve_location('Nashville, TN')
+
+        self.assertEqual(get_json.call_count, 2)
+        self.assertAlmostEqual(place.lat, 36.166)
+        self.assertAlmostEqual(place.lon, -86.779)
+        self.assertEqual(
+            place.label, 'Nashville, Tennessee, United States'
+        )
+
+    @patch('stations.services.geocoding.get_json')
+    def test_nominatim_non_us_result_is_rejected(self, get_json):
+        get_json.side_effect = [
+            UpstreamServerError('photon down'),
+            [
+                {
+                    'lat': '48.85',
+                    'lon': '2.35',
+                    'address': {'country_code': 'fr'},
+                }
+            ],
+        ]
+
+        with self.assertRaises(GeocodingError):
+            resolve_location('Paris')
+
+    @patch('stations.services.geocoding.get_json')
+    def test_photon_is_skipped_after_a_failure(self, get_json):
+        def nominatim(city):
+            return [
+                {
+                    'lat': '36.0',
+                    'lon': '-86.0',
+                    'address': {
+                        'city': city,
+                        'state': 'Tennessee',
+                        'country': 'United States',
+                        'country_code': 'us',
+                    },
+                }
+            ]
+
+        get_json.side_effect = [
+            UpstreamServerError('photon down'),
+            nominatim('Nashville'),
+            nominatim('Memphis'),
+        ]
+
+        resolve_location('Nashville, TN')
+        resolve_location('Memphis, TN')
+
+        self.assertEqual(get_json.call_count, 3)
+        self.assertEqual(get_json.call_args.args[0], settings.NOMINATIM_URL)
 
     @patch(
         'stations.services.geocoding.get_json',
