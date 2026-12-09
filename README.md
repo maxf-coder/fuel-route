@@ -29,6 +29,33 @@ If you need direct access over the WSL IP, also allow it in `.env`:
 DJANGO_ALLOWED_HOSTS=*
 ```
 
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Open <http://localhost:8000/>.
+
+The container runs migrations and imports the committed station CSV on
+start (`import_stations` is an idempotent upsert), then serves on
+`0.0.0.0:8000`. SQLite lives inside the container, so `docker compose down`
+discards it; the next start re-imports in a couple of seconds.
+
+Override `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, and `DJANGO_ALLOWED_HOSTS`
+for anything beyond a local demo.
+
+### Production upgrade
+
+The Docker setup is a demo (Django `runserver`, SQLite). For production:
+
+- Use **PostgreSQL + PostGIS**: store stations as a `PointField`, add a
+  GiST index, and filter the route corridor with `ST_DWithin` instead of
+  the in-memory grid.
+- Run **gunicorn** behind nginx and serve static assets with WhiteNoise.
+- Keep `data/stations_geocoded.csv` as the offline seed; no CSV is read
+  at request time.
+
 ## API
 
 `POST /api/route/`
@@ -99,8 +126,9 @@ needs coverage until the final miles.
 
 The station list is built offline from the OPIS CSV plus OSM and Census
 data; see [`scripts/README.md`](scripts/README.md) for sources, licenses,
-and reproduction steps. Request-time services are Photon (geocoding) and
-OSRM (routing); Leaflet is served locally.
+and reproduction steps. Request-time services are Photon (geocoding, with
+an automatic Nominatim fallback) and OSRM (routing); Leaflet is served
+locally.
 
 ## Basemap
 

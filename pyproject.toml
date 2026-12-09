@@ -1,7 +1,7 @@
 [project]
 name = "fuel-route"
 version = "0.1.0"
-description = "Add your description here"
+description = "Django REST API and Leaflet map for cost-optimal US fuel stops"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
